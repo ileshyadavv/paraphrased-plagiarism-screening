@@ -1,0 +1,193 @@
+{
+  "model_key": "biobert-bioonly",
+  "checkpoint": "/dbfs/FileStore/thesis/models/stage3/biobert-bioonly-best",
+  "val": {
+    "f1_macro": 0.9836,
+    "f1_pos": 0.9703,
+    "pr_auc": 0.9931,
+    "brier": 0.0056,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 12248,
+    "n_pos": 1161,
+    "threshold": 0.71
+  },
+  "test_overall": {
+    "f1_macro": 0.9719,
+    "f1_pos": 0.9494,
+    "pr_auc": 0.9886,
+    "brier": 0.0092,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 12340,
+    "n_pos": 1241,
+    "pr_auc_ci95": [
+      0.9846,
+      0.9919
+    ],
+    "f1_ci95": [
+      0.9669,
+      0.9765
+    ],
+    "threshold": 0.71
+  },
+  "test_rank1": {
+    "f1_macro": 0.9793,
+    "f1_pos": 0.9787,
+    "pr_auc": 0.9988,
+    "brier": 0.0169,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 2468,
+    "n_pos": 1221,
+    "pr_auc_ci95": [
+      0.9977,
+      0.9995
+    ],
+    "f1_ci95": [
+      0.9736,
+      0.9846
+    ],
+    "threshold": 0.71,
+    "note": "rank-1 pairs only; negatives have higher cosine than positives"
+  },
+  "test_per_llm": {
+    "chatgpt_4": {
+      "f1_macro": 0.986,
+      "f1_pos": 0.9776,
+      "pr_auc": 0.9979,
+      "brier": 0.0077,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1235,
+      "n_pos": 247
+    },
+    "claude_sonnet": {
+      "f1_macro": 0.9879,
+      "f1_pos": 0.9807,
+      "pr_auc": 0.9992,
+      "brier": 0.0067,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1295,
+      "n_pos": 259
+    },
+    "human": {
+      "f1_macro": 0.4993,
+      "f1_pos": 0.0,
+      "pr_auc": 0.0,
+      "brier": 0.0027,
+      "p_at_5": 0.0,
+      "p_at_10": 0.0,
+      "p_at_20": 0.0,
+      "n_pairs": 6085,
+      "n_pos": 0
+    },
+    "llama3_3b_instruct": {
+      "f1_macro": 0.9839,
+      "f1_pos": 0.974,
+      "pr_auc": 0.9968,
+      "brier": 0.0086,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1180,
+      "n_pos": 232
+    },
+    "mistral_7b_instruct": {
+      "f1_macro": 0.9731,
+      "f1_pos": 0.9571,
+      "pr_auc": 0.995,
+      "brier": 0.0144,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1220,
+      "n_pos": 244
+    },
+    "t5_3b": {
+      "f1_macro": 0.9326,
+      "f1_pos": 0.8915,
+      "pr_auc": 0.9582,
+      "brier": 0.039,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1325,
+      "n_pos": 259
+    }
+  },
+  "test_per_llm_rank1": {
+    "chatgpt_4": {
+      "f1_macro": 0.4928,
+      "f1_pos": 0.9856,
+      "pr_auc": 1.0,
+      "brier": 0.0234,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 247,
+      "n_pos": 247
+    },
+    "claude_sonnet": {
+      "f1_macro": 0.638,
+      "f1_pos": 0.9902,
+      "pr_auc": 1.0,
+      "brier": 0.0155,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 259,
+      "n_pos": 258
+    },
+    "human": {
+      "f1_macro": 1.0,
+      "f1_pos": 0.0,
+      "pr_auc": 0.0,
+      "brier": 0.0,
+      "p_at_5": 0.0,
+      "p_at_10": 0.0,
+      "p_at_20": 0.0,
+      "n_pairs": 1217,
+      "n_pos": 0
+    },
+    "llama3_3b_instruct": {
+      "f1_macro": 0.8956,
+      "f1_pos": 0.9912,
+      "pr_auc": 0.9997,
+      "brier": 0.0134,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 236,
+      "n_pos": 228
+    },
+    "mistral_7b_instruct": {
+      "f1_macro": 0.4885,
+      "f1_pos": 0.9769,
+      "pr_auc": 0.9998,
+      "brier": 0.0323,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 244,
+      "n_pos": 243
+    },
+    "t5_3b": {
+      "f1_macro": 0.7745,
+      "f1_pos": 0.9489,
+      "pr_auc": 0.9975,
+      "brier": 0.0789,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 265,
+      "n_pos": 245
+    }
+  }
+}

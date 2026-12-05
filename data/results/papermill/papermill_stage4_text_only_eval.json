@@ -1,0 +1,372 @@
+{
+  "evaluation_variant": "text_only",
+  "note": "Evaluation restricted to document pairs where full text is available for BOTH papers. Text-missing pairs are omitted entirely (not scored as 0). Answers RQ4 model-quality question independently of pipeline coverage.",
+  "n_total": 96,
+  "n_pos": 9,
+  "n_neg": 87,
+  "n_total_full": 126,
+  "n_pos_omitted": 7,
+  "top_k": 10,
+  "results": {
+    "stage1_alone": {
+      "pr_auc": 0.8286,
+      "ci95": [
+        0.5465,
+        1.0
+      ],
+      "best_f1": 0.8235,
+      "threshold": 0.197,
+      "brier": 0.0538,
+      "ece": 0.0746,
+      "p@5": 0.8,
+      "p@10": 0.7
+    },
+    "max": {
+      "pr_auc": 0.9468,
+      "ci95": [
+        0.7944,
+        1.0
+      ],
+      "best_f1": 0.9474,
+      "threshold": 0.975,
+      "brier": 0.0288,
+      "ece": 0.0315,
+      "p@5": 1.0,
+      "p@10": 0.9,
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.9192,
+          "ci95": [
+            0.7218,
+            1.0
+          ],
+          "best_f1": 0.9,
+          "threshold": 0.31,
+          "brier": 0.0308,
+          "ece": 0.0674,
+          "p@5": 0.8,
+          "p@10": 0.8,
+          "p_improve_vs_s1": 0.8605
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.9283,
+          "ci95": [
+            0.7286,
+            1.0
+          ],
+          "best_f1": 0.9,
+          "threshold": 0.502,
+          "brier": 0.0229,
+          "ece": 0.0427,
+          "p@5": 0.8,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.8535
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.9283,
+          "ci95": [
+            0.7333,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.69,
+          "brier": 0.0208,
+          "ece": 0.0275,
+          "p@5": 0.8,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.8665
+        }
+      }
+    },
+    "mean": {
+      "pr_auc": 0.9889,
+      "ci95": [
+        0.9429,
+        1.0
+      ],
+      "best_f1": 0.875,
+      "threshold": 0.01,
+      "brier": 0.089,
+      "ece": 0.0912,
+      "p@5": 1.0,
+      "p@10": 0.9,
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.8434,
+          "ci95": [
+            0.5925,
+            1.0
+          ],
+          "best_f1": 0.8235,
+          "threshold": 0.138,
+          "brier": 0.0608,
+          "ece": 0.0356,
+          "p@5": 0.8,
+          "p@10": 0.8,
+          "p_improve_vs_s1": 0.563
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.8447,
+          "ci95": [
+            0.5798,
+            1.0
+          ],
+          "best_f1": 0.8421,
+          "threshold": 0.094,
+          "brier": 0.0672,
+          "ece": 0.0515,
+          "p@5": 0.8,
+          "p@10": 0.8,
+          "p_improve_vs_s1": 0.786
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.8897,
+          "ci95": [
+            0.6588,
+            1.0
+          ],
+          "best_f1": 0.8889,
+          "threshold": 0.059,
+          "brier": 0.0749,
+          "ece": 0.0674,
+          "p@5": 1.0,
+          "p@10": 0.8,
+          "p_improve_vs_s1": 0.93
+        }
+      }
+    },
+    "top3": {
+      "pr_auc": 0.9283,
+      "ci95": [
+        0.7393,
+        1.0
+      ],
+      "best_f1": 0.9474,
+      "threshold": 0.631,
+      "brier": 0.0155,
+      "ece": 0.0202,
+      "p@5": 0.8,
+      "p@10": 0.9,
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.9283,
+          "ci95": [
+            0.705,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.207,
+          "brier": 0.0293,
+          "ece": 0.0741,
+          "p@5": 0.8,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.863
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.9283,
+          "ci95": [
+            0.7361,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.325,
+          "brier": 0.0192,
+          "ece": 0.0562,
+          "p@5": 0.8,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.8485
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.9283,
+          "ci95": [
+            0.7341,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.448,
+          "brier": 0.014,
+          "ece": 0.034,
+          "p@5": 0.8,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.849
+        }
+      }
+    },
+    "top5": {
+      "pr_auc": 0.906,
+      "ci95": [
+        0.6667,
+        1.0
+      ],
+      "best_f1": 0.9474,
+      "threshold": 0.379,
+      "brier": 0.0134,
+      "ece": 0.0183,
+      "p@5": 0.8,
+      "p@10": 0.9,
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.906,
+          "ci95": [
+            0.6962,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.158,
+          "brier": 0.0301,
+          "ece": 0.0784,
+          "p@5": 0.8,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.79
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.906,
+          "ci95": [
+            0.6763,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.202,
+          "brier": 0.0198,
+          "ece": 0.0562,
+          "p@5": 0.8,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.798
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.8783,
+          "ci95": [
+            0.6293,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.271,
+          "brier": 0.0139,
+          "ece": 0.034,
+          "p@5": 0.8,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.71
+        }
+      }
+    },
+    "top10": {
+      "pr_auc": 0.9765,
+      "ci95": [
+        0.8875,
+        1.0
+      ],
+      "best_f1": 0.9474,
+      "threshold": 0.192,
+      "brier": 0.0117,
+      "ece": 0.0119,
+      "p@5": 1.0,
+      "p@10": 0.9,
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.9627,
+          "ci95": [
+            0.836,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.138,
+          "brier": 0.0322,
+          "ece": 0.0814,
+          "p@5": 1.0,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.9135
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.9765,
+          "ci95": [
+            0.881,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.123,
+          "brier": 0.0221,
+          "ece": 0.0613,
+          "p@5": 1.0,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.9205
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.9765,
+          "ci95": [
+            0.8867,
+            1.0
+          ],
+          "best_f1": 0.9474,
+          "threshold": 0.143,
+          "brier": 0.0154,
+          "ece": 0.0434,
+          "p@5": 1.0,
+          "p@10": 0.9,
+          "p_improve_vs_s1": 0.919
+        }
+      }
+    },
+    "attn": {
+      "pr_auc": 0.9765,
+      "ci95": [
+        0.8875,
+        1.0
+      ],
+      "best_f1": 0.8889,
+      "threshold": 0.01,
+      "brier": 0.0832,
+      "ece": 0.0878,
+      "p@5": 1.0,
+      "p@10": 0.9,
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.8447,
+          "ci95": [
+            0.5932,
+            1.0
+          ],
+          "best_f1": 0.8421,
+          "threshold": 0.128,
+          "brier": 0.0595,
+          "ece": 0.0346,
+          "p@5": 0.8,
+          "p@10": 0.8,
+          "p_improve_vs_s1": 0.821
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.8897,
+          "ci95": [
+            0.6672,
+            1.0
+          ],
+          "best_f1": 0.8889,
+          "threshold": 0.099,
+          "brier": 0.0648,
+          "ece": 0.0498,
+          "p@5": 1.0,
+          "p@10": 0.8,
+          "p_improve_vs_s1": 0.931
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.948,
+          "ci95": [
+            0.8163,
+            1.0
+          ],
+          "best_f1": 0.8889,
+          "threshold": 0.059,
+          "brier": 0.0713,
+          "ece": 0.065,
+          "p@5": 1.0,
+          "p@10": 0.8,
+          "p_improve_vs_s1": 0.942
+        }
+      }
+    },
+    "spearman_s1_s4max_positives": {
+      "rho": -0.05,
+      "pval": 0.8984,
+      "n": 9
+    }
+  }
+}

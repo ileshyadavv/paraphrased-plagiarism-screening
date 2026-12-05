@@ -1,0 +1,107 @@
+# Stage 1 — Structural Similarity via Bibliographic Overlap
+# Every parameter below is grounded in the cited literature.
+
+normalisation:
+  # Reference list source: BibDB `citations` column (array<long> of cited EIDs).
+  #
+  # Design decision: use BibDB `citations` directly rather than the three-tier DOI cascade.
+  #
+  # Rationale (data-driven, not assumed): inspection of the BibDB schema and cross-validation
+  # against the PaperMill corpus revealed that the `citations` column stores the complete
+  # bibliography of each paper (EIDs of papers it cites). Confirmation:
+  #   EID <redacted> (2021): 97 items in citations, 96 with pub_year ≤ 2021 → backward direction
+  #   EID <redacted> (2018): 308 items, 302 with pub_year ≤ 2018 → backward direction
+  # Coverage vs. the three-tier DOI cascade originally planned:
+  #   DOI cascade (S3 refs + BibDB join): 16/25 papers, 5/14 positive pairs resolved
+  #   BibDB citations (adopted):          25/25 papers, 14/14 pairs resolved — 100%
+  #
+  # The three-tier cascade (DOI → EID → fuzzy title) remains valid as a general
+  # fallback for datasets where BibDB is unavailable, and is retained in
+  # fetch_papermill_s3.ipynb for reference. For PaperMill, BibDB is authoritative.
+  #
+  # Confirmed BibDB column names (schema-inspected 2026-04-23, ani_20260417):
+  #   Eid         : long              — BibDB EID
+  #   citations   : array<long>       — EIDs of papers cited by this article (reference list)
+  #   n_citations : long              — length of citations array (bibliography size)
+  #   pub_year    : long              — publication year
+  #   subjareas   : array<string>     — subject area codes
+  #   title       : array<struct>     — access via title.getItem(0).getField("title")
+  #   source.sourcetitle : string     — journal name
+
+  min_ref_count: 5
+  # Pairs where min(|Refs(A)|, |Refs(B)|) < 5 are flagged and reported separately.
+  # Justification: (1) Gipp 2011 (PhD dissertation, §3.2) shows Jaccard scores become
+  # statistically unstable for short reference lists.
+  # (2) an internal 2025 report explicitly notes false positives in mathematics and
+  # engineering attributable to short reference lists in BibDB-scale linking.
+  # Note: with full BibDB citations, all 14 PaperMill pairs have min ≥ 8 refs — the filter
+  # no longer removes any pairs, but is retained as a methodological safeguard.
+  # Results reported BOTH with and without this filter (methodology requirement).
+
+similarity:
+  measures:
+    - jaccard              # Eq. 2 — Kessler 1963; standard bibliographic coupling baseline
+    - containment          # Eq. 3 — primary measure for asymmetric plagiarism case
+    - overlap_a_to_b       # Eq. 4 (A→B): |A∩B|/|A| — fraction of A's refs in B
+                           #   Interpretation when A=plagiarist, B=source:
+                           #   high value = plagiarist retained most of source's refs
+    - overlap_b_to_a       # Eq. 4 (B→A): |A∩B|/|B| — fraction of B's refs in A
+                           #   Interpretation when A=plagiarist, B=source:
+                           #   low value = source has many refs not in plagiarist (selective copying)
+                           # NOTE: field names in Scores namedtuple are overlap_a_to_b / overlap_b_to_a.
+                           # Notebook maps these to column names "overlap_plag_to_src" / "overlap_src_to_plag"
+                           # in the records dict — caller convention, not enforced by metrics.py.
+    - weighted_jaccard     # Eq. 5–6 — novel contribution; downweights high-citation refs
+    - tfidf_cosine         # baseline: ref lists as bag-of-EIDs, IDF over local corpus
+    - lcs_ratio            # novel: LCS(A,B)/min(|A|,|B|) on ordered lists — detects ordered copying
+    - rare_overlap_count   # novel: count shared refs with cite_count ≤ rarity_threshold
+    - rare_overlap_frac    # novel: rare_overlap_count / min(|A|,|B|) — normalised rare signal
+
+  weighted_jaccard:
+    # Citation counts for w(r) = 1/log(1+citation_count(r)).
+    # Source of citedby counts: for each referenced EID, count how many records in the
+    # full BibDB table have that EID in their citations array. This is the global BibDB
+    # forward citation count — not the local corpus count.
+    # Empirical result: 2,840/2,840 unique referenced EIDs have citedby data (100% coverage).
+    # Weight range: [0.09, 1.44], median 0.21.
+    # Finding: Weighted Jaccard < Jaccard in 13/14 pairs, confirming that shared
+    # references are predominantly high-citation foundational works (landmark biomedical
+    # papers), not niche domain-specific papers. This is the first empirical test of
+    # citation-weighted bibliographic overlap for plagiarism detection.
+
+    fallback_strategy: median
+    # Fallback for any EID without citedby data (currently 0 missing, but retained
+    # for robustness when new datasets are added). Median weight is distribution-neutral.
+    flag_high_fallback_pct: 0.5
+
+  lcs:
+    # LCS ratio requires ordered reference lists (BibDB citations arrays, not sets).
+    # Pass A_ord=list(citations_a), B_ord=list(citations_b) to all_measures().
+    # Expected behaviour for PaperMill: if plagiarists copy-paste the reference section
+    # and append extra refs, LCS will be high even when Jaccard is moderate.
+    # Null if ordered lists not provided (legacy set-based call sites unaffected).
+    enabled: true
+
+  rare_overlap:
+    # Count shared references with global citedby count ≤ rarity_threshold.
+    # Motivation: sharing a 3-citation niche paper is near-impossible by coincidence.
+    # Empirical expectation for PaperMill: LOW (shared refs are high-citation landmark
+    # papers per the weighted Jaccard finding) — which is itself informative.
+    rarity_threshold: 10
+
+evaluation:
+  n_bootstrap: 10_000
+  # Source: Efron & Tibshirani 1994 (§13.3) recommend ≥1000; 10K is de facto standard.
+  # With n=14 pairs (all resolved), CIs are now statistically interpretable.
+
+  bootstrap_seed: 42
+  ci_level: 0.95
+
+  precision_at_k: [5, 10, 20]
+  # From methodology Section 2.3; reflects editorial triage capacity.
+
+  metrics:
+    - pr_auc       # primary: prioritised over ROC-AUC for imbalanced sets (Davis & Goadrich 2006)
+    - map          # mean average precision — ranking quality
+    - precision_at_k
+    - brier_score  # calibration (Brier 1950; Guo et al. 2017)

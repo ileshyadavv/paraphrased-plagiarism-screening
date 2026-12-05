@@ -1,0 +1,31 @@
+{
+  "model": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "paradigm": "Claude Haiku simple zeroshot \u2014 full PAN 2025 (447,400 pairs)",
+  "dataset": "PAN 2025 full validation set",
+  "n_pairs": 447400,
+  "n_pos": 223700,
+  "n_pos_predicted": 209424,
+  "api_errors": 0,
+  "by_obfuscation": {
+    "hard": {
+      "f1_macro": 0.442,
+      "n": 21173
+    },
+    "simple": {
+      "f1_macro": 0.4877,
+      "n": 135300
+    },
+    "none": {
+      "f1_macro": 0.4999,
+      "n": 223700
+    },
+    "medium": {
+      "f1_macro": 0.4869,
+      "n": 67227
+    }
+  },
+  "note": "Full dataset \u2014 apples-to-apples with cross-trained PLM results (also 447K pairs). f1_positive and pr_auc unavailable: binary outputs only, raw predictions not retained.",
+  "f1_macro": 0.9677,
+  "f1_positive": null,
+  "pr_auc": null
+}

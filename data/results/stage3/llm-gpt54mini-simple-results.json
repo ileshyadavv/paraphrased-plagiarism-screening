@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-mini",
+  "provider": "Azure OpenAI",
+  "paradigm": "gpt-5.4-mini simple zeroshot",
+  "n_pos_true": 1241,
+  "n_pos_predicted": 2812,
+  "overpredict_ratio": 2.266,
+  "f1_macro": 0.6689,
+  "f1_positive": 0.4466,
+  "pr_auc": 0.2829,
+  "api_errors": 665
+}

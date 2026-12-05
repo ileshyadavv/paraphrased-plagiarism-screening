@@ -1,0 +1,193 @@
+{
+  "model_key": "scibert",
+  "checkpoint": "/dbfs/FileStore/thesis/models/stage3/scibert-best",
+  "val": {
+    "f1_macro": 0.99,
+    "f1_pos": 0.9819,
+    "pr_auc": 0.9975,
+    "brier": 0.0032,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 12248,
+    "n_pos": 1161,
+    "threshold": 0.65
+  },
+  "test_overall": {
+    "f1_macro": 0.9785,
+    "f1_pos": 0.9614,
+    "pr_auc": 0.9938,
+    "brier": 0.0072,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 12340,
+    "n_pos": 1241,
+    "pr_auc_ci95": [
+      0.991,
+      0.9962
+    ],
+    "f1_ci95": [
+      0.9742,
+      0.9824
+    ],
+    "threshold": 0.65
+  },
+  "test_rank1": {
+    "f1_macro": 0.9887,
+    "f1_pos": 0.9884,
+    "pr_auc": 0.9991,
+    "brier": 0.0091,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 2468,
+    "n_pos": 1221,
+    "pr_auc_ci95": [
+      0.9979,
+      0.9999
+    ],
+    "f1_ci95": [
+      0.9842,
+      0.9927
+    ],
+    "threshold": 0.65,
+    "note": "rank-1 pairs only; negatives have higher cosine than positives"
+  },
+  "test_per_llm": {
+    "chatgpt_4": {
+      "f1_macro": 0.9949,
+      "f1_pos": 0.9919,
+      "pr_auc": 0.9991,
+      "brier": 0.0034,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1235,
+      "n_pos": 247
+    },
+    "claude_sonnet": {
+      "f1_macro": 0.9964,
+      "f1_pos": 0.9942,
+      "pr_auc": 0.9998,
+      "brier": 0.0017,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1295,
+      "n_pos": 259
+    },
+    "human": {
+      "f1_macro": 0.4995,
+      "f1_pos": 0.0,
+      "pr_auc": 0.0,
+      "brier": 0.0018,
+      "p_at_5": 0.0,
+      "p_at_10": 0.0,
+      "p_at_20": 0.0,
+      "n_pairs": 6085,
+      "n_pos": 0
+    },
+    "llama3_3b_instruct": {
+      "f1_macro": 0.9906,
+      "f1_pos": 0.9849,
+      "pr_auc": 0.9991,
+      "brier": 0.0058,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1180,
+      "n_pos": 232
+    },
+    "mistral_7b_instruct": {
+      "f1_macro": 0.9675,
+      "f1_pos": 0.9484,
+      "pr_auc": 0.994,
+      "brier": 0.0196,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1220,
+      "n_pos": 244
+    },
+    "t5_3b": {
+      "f1_macro": 0.9462,
+      "f1_pos": 0.9136,
+      "pr_auc": 0.9755,
+      "brier": 0.0303,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1325,
+      "n_pos": 259
+    }
+  },
+  "test_per_llm_rank1": {
+    "chatgpt_4": {
+      "f1_macro": 0.498,
+      "f1_pos": 0.9959,
+      "pr_auc": 1.0,
+      "brier": 0.0078,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 247,
+      "n_pos": 247
+    },
+    "claude_sonnet": {
+      "f1_macro": 0.8324,
+      "f1_pos": 0.9981,
+      "pr_auc": 1.0,
+      "brier": 0.0008,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 259,
+      "n_pos": 258
+    },
+    "human": {
+      "f1_macro": 0.4996,
+      "f1_pos": 0.0,
+      "pr_auc": 0.0,
+      "brier": 0.0013,
+      "p_at_5": 0.0,
+      "p_at_10": 0.0,
+      "p_at_20": 0.0,
+      "n_pairs": 1217,
+      "n_pos": 0
+    },
+    "llama3_3b_instruct": {
+      "f1_macro": 1.0,
+      "f1_pos": 1.0,
+      "pr_auc": 1.0,
+      "brier": 0.0003,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 236,
+      "n_pos": 228
+    },
+    "mistral_7b_instruct": {
+      "f1_macro": 0.4938,
+      "f1_pos": 0.9876,
+      "pr_auc": 0.9999,
+      "brier": 0.0204,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 244,
+      "n_pos": 243
+    },
+    "t5_3b": {
+      "f1_macro": 0.8218,
+      "f1_pos": 0.9644,
+      "pr_auc": 0.9987,
+      "brier": 0.0518,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 265,
+      "n_pos": 245
+    }
+  }
+}

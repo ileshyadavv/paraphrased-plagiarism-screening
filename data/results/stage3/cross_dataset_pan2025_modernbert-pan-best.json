@@ -1,0 +1,158 @@
+{
+  "dataset": "PAN 2025 in-domain",
+  "model_key": "modernbert-pan-best",
+  "checkpoint": "models/stage3/modernbert-pan-best",
+  "threshold": 0.19,
+  "threshold_note": "0.19 from val_pan_internal in Databricks training output (PAN internal val, held out during training, not pan2025_val_pairs.parquet). Diagnostic sweep on eval data found optimal t=0.90 (F1=0.9983).",
+  "note": "PAN-trained ModernBERT evaluated on PAN 2025 val set (in-domain). Completes bottom-right cell of 2x2 RQ3.4 transfer matrix. Strata = positives of that type + all 223,700 negatives (mirrors cross_dataset reference evaluation).",
+  "overall": {
+    "f1_macro": 0.998,
+    "f1_pos": 0.998,
+    "pr_auc": 1.0,
+    "brier": 0.0016,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "threshold": 0.19,
+    "n_pairs": 447400,
+    "n_pos": 223700,
+    "f1_ci95": [
+      0.9978,
+      0.9981
+    ],
+    "pr_auc_ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "by_obfuscation": {
+    "simple": {
+      "f1_macro": 0.998,
+      "f1_pos": 0.9975,
+      "pr_auc": 1.0,
+      "brier": 0.0013,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "threshold": 0.19,
+      "n_pairs": 359000,
+      "n_pos": 135300,
+      "f1_ci95": [
+        0.9978,
+        0.9981
+      ],
+      "pr_auc_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "medium": {
+      "f1_macro": 0.9968,
+      "f1_pos": 0.9951,
+      "pr_auc": 1.0,
+      "brier": 0.0016,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "threshold": 0.19,
+      "n_pairs": 290927,
+      "n_pos": 67227,
+      "f1_ci95": [
+        0.9966,
+        0.9971
+      ],
+      "pr_auc_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "hard": {
+      "f1_macro": 0.9893,
+      "f1_pos": 0.9805,
+      "pr_auc": 0.9985,
+      "brier": 0.0026,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "threshold": 0.19,
+      "n_pairs": 244873,
+      "n_pos": 21173,
+      "f1_ci95": [
+        0.9886,
+        0.9901
+      ],
+      "pr_auc_ci95": [
+        0.9982,
+        0.9987
+      ]
+    }
+  },
+  "by_llm": {
+    "DeepSeek-R1": {
+      "f1_macro": 0.9972,
+      "f1_pos": 0.9961,
+      "pr_auc": 0.9999,
+      "brier": 0.0018,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "threshold": 0.19,
+      "n_pairs": 326590,
+      "n_pos": 102890,
+      "f1_ci95": [
+        0.997,
+        0.9974
+      ],
+      "pr_auc_ci95": [
+        0.9999,
+        0.9999
+      ]
+    },
+    "Llama-3": {
+      "f1_macro": 0.9974,
+      "f1_pos": 0.9965,
+      "pr_auc": 1.0,
+      "brier": 0.0016,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "threshold": 0.19,
+      "n_pairs": 327367,
+      "n_pos": 103667,
+      "f1_ci95": [
+        0.9972,
+        0.9976
+      ],
+      "pr_auc_ci95": [
+        0.9999,
+        1.0
+      ]
+    },
+    "Mistral": {
+      "f1_macro": 0.99,
+      "f1_pos": 0.9815,
+      "pr_auc": 0.9998,
+      "brier": 0.0018,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "threshold": 0.19,
+      "n_pairs": 240843,
+      "n_pos": 17143,
+      "f1_ci95": [
+        0.9893,
+        0.9908
+      ],
+      "pr_auc_ci95": [
+        0.9997,
+        0.9999
+      ]
+    }
+  },
+  "diagnostic": {
+    "optimal_threshold_on_eval": 0.9,
+    "optimal_f1_on_eval": 0.9983,
+    "reported_threshold": 0.19,
+    "reported_f1": 0.998
+  }
+}

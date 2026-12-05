@@ -1,0 +1,153 @@
+{
+  "dataset": "PAN 2025 validation",
+  "pairs": 447400,
+  "n_pos": 223700,
+  "n_neg": 223700,
+  "checkpoint": "/dbfs/FileStore/thesis/models/stage3/modernbert-best",
+  "threshold": 0.17,
+  "note": "447,400 pairs: 223,700 positives (DeepSeek-R1/Llama-3/Mistral paraphrases) + 223,700 negatives (authentic zero-plagiarism document pairs). Stratified evaluation: each stratum = those positives + all 223,700 negatives.",
+  "overall": {
+    "f1_macro": 0.9729,
+    "f1_pos": 0.9722,
+    "pr_auc": 0.9913,
+    "brier": 0.0285,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "f1_ci95": [
+      0.9725,
+      0.9734
+    ],
+    "pr_auc_ci95": [
+      0.9911,
+      0.9916
+    ],
+    "threshold": 0.17,
+    "n_pairs": 447400,
+    "n_pos": 223700
+  },
+  "by_obfuscation": {
+    "hard": {
+      "f1_macro": 0.9256,
+      "f1_pos": 0.8627,
+      "pr_auc": 0.8643,
+      "brier": 0.0213,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.9237,
+        0.9275
+      ],
+      "pr_auc_ci95": [
+        0.8604,
+        0.8681
+      ],
+      "threshold": 0.17,
+      "n_pairs": 244873,
+      "n_pos": 21173
+    },
+    "medium": {
+      "f1_macro": 0.9914,
+      "f1_pos": 0.9867,
+      "pr_auc": 0.9932,
+      "brier": 0.0064,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.991,
+        0.9918
+      ],
+      "pr_auc_ci95": [
+        0.9927,
+        0.9937
+      ],
+      "threshold": 0.17,
+      "n_pairs": 290927,
+      "n_pos": 67227
+    },
+    "simple": {
+      "f1_macro": 0.9835,
+      "f1_pos": 0.9792,
+      "pr_auc": 0.9938,
+      "brier": 0.0163,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.9831,
+        0.984
+      ],
+      "pr_auc_ci95": [
+        0.9935,
+        0.9941
+      ],
+      "threshold": 0.17,
+      "n_pairs": 359000,
+      "n_pos": 135300
+    }
+  },
+  "by_llm": {
+    "DeepSeek-R1": {
+      "f1_macro": 0.9871,
+      "f1_pos": 0.9822,
+      "pr_auc": 0.9854,
+      "brier": 0.011,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.9867,
+        0.9875
+      ],
+      "pr_auc_ci95": [
+        0.9849,
+        0.9859
+      ],
+      "threshold": 0.17,
+      "n_pairs": 326590,
+      "n_pos": 102890
+    },
+    "Llama-3": {
+      "f1_macro": 0.9707,
+      "f1_pos": 0.9592,
+      "pr_auc": 0.9872,
+      "brier": 0.0265,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.97,
+        0.9713
+      ],
+      "pr_auc_ci95": [
+        0.9868,
+        0.9876
+      ],
+      "threshold": 0.17,
+      "n_pairs": 327367,
+      "n_pos": 103667
+    },
+    "Mistral": {
+      "f1_macro": 0.989,
+      "f1_pos": 0.9795,
+      "pr_auc": 0.9824,
+      "brier": 0.0028,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.9881,
+        0.9898
+      ],
+      "pr_auc_ci95": [
+        0.9807,
+        0.984
+      ],
+      "threshold": 0.17,
+      "n_pairs": 240843,
+      "n_pos": 17143
+    }
+  }
+}

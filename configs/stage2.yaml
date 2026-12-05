@@ -1,0 +1,140 @@
+# Stage 2 — Excerpt Alignment via Dense Retrieval
+# All hyperparameters grounded in methodology §1.5
+
+# Data paths are in configs/pipeline.yaml under data.fake_papers
+# Schema (verified 2026-04-30):
+#   eid, pii, pubyear, subjareas
+#   src_text : array<{section, text}> — ORIGINAL paragraphs (source A)
+#   pp_text  : array<{section, text}> — PARAPHRASED paragraphs (suspected B)
+#   labels_binary    : array<boolean> — True = paraphrased at this index
+#   labels_multiclass: array<string>  — which LLM paraphrased (or "human")
+# 1-to-1 alignment invariant: src_text[i]==pp_text[i] when labels_binary[i]=False
+
+preprocessing:
+  min_par_len: 100
+  # Paragraphs < 100 chars were not paraphrased in Fake Papers (same threshold used
+  # during benchmark construction). Filtering ensures eval is over meaningful units.
+
+  boilerplate_sections:
+    - references
+    - acknowledgements
+    - acknowledgments
+    - author contributions
+    - credit authorship contribution statement
+    - declaration of competing interest
+    - declaration of interests
+    - conflict of interest
+    - supplementary
+    - supplemental
+    - funding
+    - appendix
+    - data availability
+    - ethics statement
+  # Section labels to exclude before alignment — metadata, funding, and
+  # author credit sections carry no paraphrase signal and introduce noise.
+  # "credit authorship contribution statement" is the publisher's variant of
+  # "author contributions" — found in PaperMill data inspection 2026-04-30.
+
+embedding:
+  models:
+    - name: tfidf
+      type: TFIDFEncoder
+      device: cpu
+      # Lexical baseline — establishes lower bound, shows paraphrase degradation
+    - name: sbert
+      type: SentenceBERTEncoder
+      model_id: sentence-transformers/all-mpnet-base-v2
+      device: cuda
+      batch_size: 128
+      # Symmetric bi-encoder baseline (Reimers & Gurevych 2019)
+    - name: e5-large-v2
+      type: E5Encoder
+      model_id: intfloat/e5-large-v2
+      device: cuda
+      batch_size: 64
+      # Asymmetric MTEB top-tier model; requires query/passage prefix (Wang et al. 2024)
+      # Primary model — expected to outperform SBERT on paraphrase retrieval
+
+  batch_size_default: 64
+  normalize: true
+  # L2-normalise all embeddings so cosine similarity = dot product (faster retrieval)
+
+alignment:
+  k_vals: [1, 3, 5, 10]
+  # Alignment depth k controls recall–precision tradeoff (methodology §1.5).
+  # Small k: fewer but higher-confidence pairs → lower recall, less Stage 3 noise
+  # Large k: more coverage → higher recall, more noise passed to Stage 3
+  # k=5 is the primary operating point; full sweep reported per methodology.
+
+  primary_k: 5
+  # k used for PaperMill pair alignment and Stage 3 training data construction.
+
+# ── New methods ────────────────────────────────────────────────────────────────
+
+hybrid_retrieval:
+  enabled: true
+  # BM25 + E5 dense retrieval fused via Reciprocal Rank Fusion (Cormack et al. 2009).
+  # Expected to outperform either alone on cross-document alignment (PaperMill) where
+  # both papers share domain vocabulary. Evaluate with recall_at_k_hybrid().
+  rrf_k: 60
+  # k=60 is the standard RRF constant from Cormack et al. 2009. Higher values
+  # reduce the contribution of rank-1 (more conservative fusion).
+  retrieval_depth: 20
+  # How deep each retriever goes before fusion. 2× the primary_k is sufficient.
+  bm25_tokenisation: whitespace_lower
+  # Simple whitespace split after lowercasing. Sufficient for scientific text;
+  # avoids NLTK/spaCy dependency.
+
+reranking:
+  enabled: true
+  # Cross-encoder re-ranking after bi-encoder shortlisting.
+  # Pipeline: bi-encoder top-20 → cross-encoder re-rank → return top-5.
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  # Lightweight (22M params) MS MARCO cross-encoder. Runs on CPU for k ≤ 50.
+  # For domain-adapted re-ranking: fine-tune on Fake Papers hard negatives.
+  device: cpu
+  batch_size: 32
+  rerank_k: 20
+  # Feed top-rerank_k bi-encoder candidates to the cross-encoder, then return
+  # top-primary_k. Larger rerank_k = more accurate but slower.
+  final_k: 5
+
+hard_negative_mining:
+  enabled: true
+  # Mine hard negatives from dense retrieval output for contrastive fine-tuning.
+  # For each query paragraph, top-k non-ground-truth retrievals are hard negatives.
+  # Use mine_hard_negatives() in align.py.
+  mining_k: 50
+  # Retrieval depth for mining — deeper = harder negatives but more noise.
+  n_negatives_per_query: 5
+  # Number of hard negatives to collect per query paragraph.
+  # At 12,133 paraphrased paragraphs × 5 negatives = ~60k hard negative pairs.
+  output_path: data/results/stage2/hard_negatives.parquet
+
+sentence_level:
+  enabled: true
+  # Sentence-level alignment as a complementary signal to paragraph-level.
+  # Useful for detecting selective plagiarism (copying individual sentences).
+  min_sent_len: 20
+  # Minimum sentence length in characters; shorter fragments merged with previous.
+  aggregation: max
+  # "max": a single highly-similar sentence → high paragraph score
+  # "mean": requires most sentences to align → stricter but more robust
+
+evaluation:
+  stratify_by_llm: true
+  # Per-LLM Recall@k breakdown tests whether alignment quality varies by
+  # paraphrasing model — key for the interaction analysis in ablation §2.4.
+  # LLMs: GPT-4.1, T5-3B, Llama-3-3B-Instruct, Mistral-7B-Instruct, Claude-3.5-Sonnet
+
+  llm_labels:
+    - chatgpt_4
+    - t5_3b
+    - llama3_3b_instruct
+    - mistral_7b_instruct
+    - claude_sonnet
+    - human
+  # Label names verified from data (2026-04-30):
+  # human=13273 paras, llama3_3b_instruct=2464, t5_3b=2460,
+  # chatgpt_4=2435, mistral_7b_instruct=2435, claude_sonnet=2425
+  # Total ~25K paragraphs across 1000 papers

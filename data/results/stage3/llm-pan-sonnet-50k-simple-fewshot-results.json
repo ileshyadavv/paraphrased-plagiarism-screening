@@ -1,0 +1,32 @@
+{
+  "model": "eu.anthropic.claude-sonnet-4-6",
+  "paradigm": "Claude Sonnet 4.6 simple fewshot \u2014 PAN 2025 50K stratified subsample",
+  "dataset": "PAN 2025 50K stratified subsample (seed=42)",
+  "n_pairs": 50000,
+  "n_pos": 25000,
+  "n_pairs_full": 447400,
+  "f1_macro": 0.972,
+  "f1_positive": 0.9712,
+  "pr_auc": 0.5064,
+  "n_pos_predicted": 23657,
+  "api_errors": 20,
+  "by_obfuscation": {
+    "simple": {
+      "f1_macro": 0.4967,
+      "n": 8334
+    },
+    "hard": {
+      "f1_macro": 0.4628,
+      "n": 8333
+    },
+    "medium": {
+      "f1_macro": 0.4967,
+      "n": 8333
+    },
+    "none": {
+      "f1_macro": 0.4997,
+      "n": 25000
+    }
+  },
+  "note": "50K stratified subsample: 8334 simple + 8333 medium + 8333 hard positives + 25K negatives. Equal-thirds obfuscation stratification per supervisor recommendation. PR-AUC from verbalized confidence (yes 0.87 / no 0.12 format)."
+}

@@ -1,0 +1,16 @@
+{
+  "model": "gpt-5.4",
+  "deployment": "gpt-5.4",
+  "paradigm": "GPT-5.4 simple zeroshot \u2014 PAN 2025 50K stratified subsample",
+  "dataset": "PAN 2025 50K stratified subsample (seed=42)",
+  "n_pairs": 45000,
+  "n_pairs_target": 50000,
+  "n_pos": 22513,
+  "n_pairs_full": 447400,
+  "f1_macro": 0.9610576066857797,
+  "f1_positive": 0.9596141419735992,
+  "pr_auc": 0.9801559373711056,
+  "n_pos_predicted": 20819,
+  "api_errors": 8,
+  "note": "45K of 50K pairs scored (job stuck on remaining 5K due to content filter/rate limit). At 50% positive rate, subset is near-perfectly balanced (22513/45K = 50.0%). PR-AUC from real Azure OpenAI token log-probabilities."
+}

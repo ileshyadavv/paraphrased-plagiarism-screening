@@ -1,0 +1,33 @@
+{
+  "model": "gpt-5.4-mini",
+  "provider": "Azure OpenAI",
+  "paradigm": "gpt-5.4-mini simple zeroshot \u2014 PAN 2025 50K stratified subsample",
+  "dataset": "PAN 2025 50K stratified subsample (seed=42)",
+  "n_pairs": 50000,
+  "n_pos": 25000,
+  "n_pairs_full": 447400,
+  "f1_macro": 0.9419,
+  "f1_positive": 0.9386,
+  "pr_auc": 0.9685,
+  "n_pos_predicted": 22191,
+  "api_errors": 4254,
+  "by_obfuscation": {
+    "simple": {
+      "f1_macro": 0.4812,
+      "n": 8334
+    },
+    "none": {
+      "f1_macro": 0.4996,
+      "n": 25000
+    },
+    "hard": {
+      "f1_macro": 0.445,
+      "n": 8333
+    },
+    "medium": {
+      "f1_macro": 0.4814,
+      "n": 8333
+    }
+  },
+  "note": "50K stratified subsample: 8334 simple + 8333 medium + 8333 hard positives + 25K negatives. Equal-thirds obfuscation stratification per supervisor recommendation. PR-AUC from real logprobs via Azure OpenAI."
+}

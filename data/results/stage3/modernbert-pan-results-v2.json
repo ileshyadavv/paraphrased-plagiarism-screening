@@ -1,0 +1,193 @@
+{
+  "model_key": "modernbert-pan-best",
+  "checkpoint": "/dbfs/FileStore/thesis/models/stage3/modernbert-pan-best",
+  "val": {
+    "f1_macro": 0.208,
+    "f1_pos": 0.1904,
+    "pr_auc": 0.1816,
+    "brier": 0.7966,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 12248,
+    "n_pos": 1161,
+    "threshold": 0.89
+  },
+  "test_overall": {
+    "f1_macro": 0.2339,
+    "f1_pos": 0.203,
+    "pr_auc": 0.1971,
+    "brier": 0.7708,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 12340,
+    "n_pos": 1241,
+    "pr_auc_ci95": [
+      0.1842,
+      0.2104
+    ],
+    "f1_ci95": [
+      0.2265,
+      0.2412
+    ],
+    "threshold": 0.89
+  },
+  "test_rank1": {
+    "f1_macro": 0.328,
+    "f1_pos": 0.6499,
+    "pr_auc": 0.4142,
+    "brier": 0.5161,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 2468,
+    "n_pos": 1221,
+    "pr_auc_ci95": [
+      0.3934,
+      0.4356
+    ],
+    "f1_ci95": [
+      0.3179,
+      0.3377
+    ],
+    "threshold": 0.89,
+    "note": "rank-1 pairs only; negatives have higher cosine than positives"
+  },
+  "test_per_llm": {
+    "chatgpt_4": {
+      "f1_macro": 0.3172,
+      "f1_pos": 0.3709,
+      "pr_auc": 0.6034,
+      "brier": 0.685,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1235,
+      "n_pos": 247
+    },
+    "claude_sonnet": {
+      "f1_macro": 0.3013,
+      "f1_pos": 0.3661,
+      "pr_auc": 0.4774,
+      "brier": 0.6997,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1295,
+      "n_pos": 259
+    },
+    "human": {
+      "f1_macro": 0.1272,
+      "f1_pos": 0.0,
+      "pr_auc": 0.0,
+      "brier": 0.8609,
+      "p_at_5": 0.0,
+      "p_at_10": 0.0,
+      "p_at_20": 0.0,
+      "n_pairs": 6085,
+      "n_pos": 0
+    },
+    "llama3_3b_instruct": {
+      "f1_macro": 0.2871,
+      "f1_pos": 0.3577,
+      "pr_auc": 0.396,
+      "brier": 0.7092,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1180,
+      "n_pos": 232
+    },
+    "mistral_7b_instruct": {
+      "f1_macro": 0.3307,
+      "f1_pos": 0.3751,
+      "pr_auc": 0.453,
+      "brier": 0.6734,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1220,
+      "n_pos": 244
+    },
+    "t5_3b": {
+      "f1_macro": 0.3514,
+      "f1_pos": 0.3387,
+      "pr_auc": 0.2508,
+      "brier": 0.6509,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 0.7,
+      "n_pairs": 1325,
+      "n_pos": 259
+    }
+  },
+  "test_per_llm_rank1": {
+    "chatgpt_4": {
+      "f1_macro": 1.0,
+      "f1_pos": 1.0,
+      "pr_auc": 1.0,
+      "brier": 0.0,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 247,
+      "n_pos": 247
+    },
+    "claude_sonnet": {
+      "f1_macro": 0.499,
+      "f1_pos": 0.9981,
+      "pr_auc": 0.9999,
+      "brier": 0.0039,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 259,
+      "n_pos": 258
+    },
+    "human": {
+      "f1_macro": 0.0,
+      "f1_pos": 0.0,
+      "pr_auc": 0.0,
+      "brier": 1.0,
+      "p_at_5": 0.0,
+      "p_at_10": 0.0,
+      "p_at_20": 0.0,
+      "n_pairs": 1217,
+      "n_pos": 0
+    },
+    "llama3_3b_instruct": {
+      "f1_macro": 0.4914,
+      "f1_pos": 0.9828,
+      "pr_auc": 0.9965,
+      "brier": 0.0339,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 236,
+      "n_pos": 228
+    },
+    "mistral_7b_instruct": {
+      "f1_macro": 0.499,
+      "f1_pos": 0.9979,
+      "pr_auc": 0.9936,
+      "brier": 0.0041,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 244,
+      "n_pos": 243
+    },
+    "t5_3b": {
+      "f1_macro": 0.5137,
+      "f1_pos": 0.8917,
+      "pr_auc": 0.9342,
+      "brier": 0.1762,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 0.95,
+      "n_pairs": 265,
+      "n_pos": 245
+    }
+  }
+}

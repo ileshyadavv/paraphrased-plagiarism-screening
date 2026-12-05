@@ -1,0 +1,33 @@
+{
+  "model": "eu.anthropic.claude-sonnet-4-6",
+  "paradigm": "Claude Sonnet 4.6 simple zeroshot \u2014 PAN 2025 50K stratified subsample",
+  "dataset": "PAN 2025 50K stratified subsample (seed=42)",
+  "n_pairs": 50000,
+  "n_pos": 25000,
+  "n_pairs_full": 447400,
+  "f1_macro": 0.9638,
+  "f1_positive": 0.9625,
+  "pr_auc": 0.356,
+  "n_pos_predicted": 23205,
+  "api_errors": 1,
+  "by_obfuscation": {
+    "hard": {
+      "f1_macro": 0.4546,
+      "n": 8333
+    },
+    "none": {
+      "f1_macro": 0.4999,
+      "n": 25000
+    },
+    "medium": {
+      "f1_macro": 0.4941,
+      "n": 8333
+    },
+    "simple": {
+      "f1_macro": 0.4933,
+      "n": 8334
+    }
+  },
+  "note": "50K stratified subsample: 8334 simple + 8333 medium + 8333 hard positives + 25K negatives. Equal-thirds obfuscation stratification per supervisor recommendation. PR-AUC from verbalized confidence (yes 0.87 / no 0.12 format).",
+  "pr_auc_note": "PR-AUC 0.356 computed using raw verbalized confidence as P(positive). Bug: for \"no X\" responses, prob=X was used instead of prob=1-X. Corrected PR-AUC would be higher; use F1 macro (0.9638) as primary metric for this run. Fewshot uses corrected formula."
+}

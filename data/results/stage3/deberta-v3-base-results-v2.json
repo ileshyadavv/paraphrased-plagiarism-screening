@@ -1,0 +1,193 @@
+{
+  "model_key": "deberta-v3-base",
+  "checkpoint": "/dbfs/FileStore/thesis/models/stage3/deberta-best",
+  "val": {
+    "f1_macro": 0.9952,
+    "f1_pos": 0.9913,
+    "pr_auc": 0.9975,
+    "brier": 0.0017,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 12248,
+    "n_pos": 1161,
+    "threshold": 0.25
+  },
+  "test_overall": {
+    "f1_macro": 0.9818,
+    "f1_pos": 0.9674,
+    "pr_auc": 0.9937,
+    "brier": 0.0052,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 12340,
+    "n_pos": 1241,
+    "pr_auc_ci95": [
+      0.9905,
+      0.9964
+    ],
+    "f1_ci95": [
+      0.9778,
+      0.9857
+    ],
+    "threshold": 0.25
+  },
+  "test_rank1": {
+    "f1_macro": 0.9915,
+    "f1_pos": 0.9913,
+    "pr_auc": 0.9994,
+    "brier": 0.0087,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "n_pairs": 2468,
+    "n_pos": 1221,
+    "pr_auc_ci95": [
+      0.9984,
+      0.9999
+    ],
+    "f1_ci95": [
+      0.9878,
+      0.9951
+    ],
+    "threshold": 0.25,
+    "note": "rank-1 pairs only; negatives have higher cosine than positives"
+  },
+  "test_per_llm": {
+    "chatgpt_4": {
+      "f1_macro": 0.9912,
+      "f1_pos": 0.986,
+      "pr_auc": 0.9995,
+      "brier": 0.0041,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1235,
+      "n_pos": 247
+    },
+    "claude_sonnet": {
+      "f1_macro": 0.9976,
+      "f1_pos": 0.9961,
+      "pr_auc": 0.9999,
+      "brier": 0.0015,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1295,
+      "n_pos": 259
+    },
+    "human": {
+      "f1_macro": 0.4998,
+      "f1_pos": 0.0,
+      "pr_auc": 0.0,
+      "brier": 0.0003,
+      "p_at_5": 0.0,
+      "p_at_10": 0.0,
+      "p_at_20": 0.0,
+      "n_pairs": 6085,
+      "n_pos": 0
+    },
+    "llama3_3b_instruct": {
+      "f1_macro": 0.9867,
+      "f1_pos": 0.9786,
+      "pr_auc": 0.9985,
+      "brier": 0.0073,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1180,
+      "n_pos": 232
+    },
+    "mistral_7b_instruct": {
+      "f1_macro": 0.9688,
+      "f1_pos": 0.9505,
+      "pr_auc": 0.9964,
+      "brier": 0.015,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1220,
+      "n_pos": 244
+    },
+    "t5_3b": {
+      "f1_macro": 0.9616,
+      "f1_pos": 0.9382,
+      "pr_auc": 0.9768,
+      "brier": 0.0219,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 1325,
+      "n_pos": 259
+    }
+  },
+  "test_per_llm_rank1": {
+    "chatgpt_4": {
+      "f1_macro": 0.499,
+      "f1_pos": 0.998,
+      "pr_auc": 1.0,
+      "brier": 0.004,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 247,
+      "n_pos": 247
+    },
+    "claude_sonnet": {
+      "f1_macro": 0.8324,
+      "f1_pos": 0.9981,
+      "pr_auc": 1.0,
+      "brier": 0.0038,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 259,
+      "n_pos": 258
+    },
+    "human": {
+      "f1_macro": 1.0,
+      "f1_pos": 0.0,
+      "pr_auc": 0.0,
+      "brier": 0.0,
+      "p_at_5": 0.0,
+      "p_at_10": 0.0,
+      "p_at_20": 0.0,
+      "n_pairs": 1217,
+      "n_pos": 0
+    },
+    "llama3_3b_instruct": {
+      "f1_macro": 0.9353,
+      "f1_pos": 0.9956,
+      "pr_auc": 0.9999,
+      "brier": 0.0087,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 236,
+      "n_pos": 228
+    },
+    "mistral_7b_instruct": {
+      "f1_macro": 0.4948,
+      "f1_pos": 0.9896,
+      "pr_auc": 0.9999,
+      "brier": 0.0229,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 244,
+      "n_pos": 243
+    },
+    "t5_3b": {
+      "f1_macro": 0.8675,
+      "f1_pos": 0.975,
+      "pr_auc": 0.9986,
+      "brier": 0.0443,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "n_pairs": 265,
+      "n_pos": 245
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "model": "eu.anthropic.claude-sonnet-4-6",
+  "paradigm": "Claude Sonnet simple_fewshot",
+  "n_pos_true": 1241,
+  "n_pos_predicted": 1262,
+  "overpredict_ratio": 1.017,
+  "f1_macro": 0.8717,
+  "f1_positive": 0.7695,
+  "api_errors": 69,
+  "pr_auc": 0.1118,
+  "note": "PR-AUC from verbalized confidence (yes 0.87 / no 0.12 format)."
+}

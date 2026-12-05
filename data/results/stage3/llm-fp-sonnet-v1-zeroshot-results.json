@@ -1,0 +1,12 @@
+{
+  "model": "eu.anthropic.claude-sonnet-4-6",
+  "paradigm": "Claude Sonnet 4.6 zero-shot",
+  "precision": 0.0878,
+  "n_pos_predicted": 1180,
+  "api_errors": 50,
+  "note": "Same prompt as Haiku baseline \u2014 tests whether stronger LLM changes calibration failure.",
+  "f1_macro": 0.4955,
+  "n_pos_true": 1241,
+  "overpredict_ratio": 0.951,
+  "f1_positive": 0.09
+}

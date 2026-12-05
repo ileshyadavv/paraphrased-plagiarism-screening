@@ -1,0 +1,118 @@
+{
+  "pr_auc_max_pool": 0.8637,
+  "pr_auc_mean_pool": 0.7271,
+  "pr_auc_top3_pool": 0.8793,
+  "pr_auc_top5_pool": 0.8792,
+  "pr_auc_top10_pool": 0.8674,
+  "pr_auc_attn_mil": 0.7403,
+  "per_strategy": {
+    "max_pool": {
+      "pr_auc": 0.8637,
+      "pr_auc_ci95": [
+        0.8103,
+        0.9063
+      ],
+      "best_f1": 0.5825,
+      "best_threshold": 0.99,
+      "brier": 0.5475,
+      "ece": 0.6184,
+      "p_at_k": {
+        "p@5": 1.0,
+        "p@10": 0.9,
+        "p@20": 0.95
+      }
+    },
+    "mean_pool": {
+      "pr_auc": 0.7271,
+      "pr_auc_ci95": [
+        0.6634,
+        0.8046
+      ],
+      "best_f1": 0.8585,
+      "best_threshold": 0.08,
+      "brier": 0.0706,
+      "ece": 0.0672,
+      "p_at_k": {
+        "p@5": 0.4,
+        "p@10": 0.7,
+        "p@20": 0.8
+      }
+    },
+    "top3_pool": {
+      "pr_auc": 0.8793,
+      "pr_auc_ci95": [
+        0.8335,
+        0.9161
+      ],
+      "best_f1": 0.6452,
+      "best_threshold": 0.99,
+      "brier": 0.4605,
+      "ece": 0.5445,
+      "p_at_k": {
+        "p@5": 1.0,
+        "p@10": 1.0,
+        "p@20": 0.95
+      }
+    },
+    "top5_pool": {
+      "pr_auc": 0.8792,
+      "pr_auc_ci95": [
+        0.8359,
+        0.9161
+      ],
+      "best_f1": 0.691,
+      "best_threshold": 0.99,
+      "brier": 0.4039,
+      "ece": 0.4933,
+      "p_at_k": {
+        "p@5": 1.0,
+        "p@10": 1.0,
+        "p@20": 0.95
+      }
+    },
+    "top10_pool": {
+      "pr_auc": 0.8674,
+      "pr_auc_ci95": [
+        0.8233,
+        0.9095
+      ],
+      "best_f1": 0.738,
+      "best_threshold": 0.99,
+      "brier": 0.3186,
+      "ece": 0.4109,
+      "p_at_k": {
+        "p@5": 1.0,
+        "p@10": 0.9,
+        "p@20": 0.95
+      }
+    },
+    "attn_mil": {
+      "pr_auc": 0.7403,
+      "pr_auc_ci95": [
+        0.6779,
+        0.8108
+      ],
+      "best_f1": 0.8661,
+      "best_threshold": 0.19,
+      "brier": 0.0521,
+      "ece": 0.0531,
+      "p_at_k": {
+        "p@5": 0.6,
+        "p@10": 0.7,
+        "p@20": 0.85
+      }
+    }
+  },
+  "oracle_pr_auc": 0.9913,
+  "stage2_bottleneck": 0.1276,
+  "n_doc_pairs": 2000,
+  "n_doc_pairs_full": 7976,
+  "n_pos": 215,
+  "n_neg": 1785,
+  "subsample_strategy": "stratified obfuscation-level (~100 pos/level) + neg fill, N_PAIRS_MAX=2000",
+  "top_k": 5,
+  "chunk_size": 500,
+  "stride": 250,
+  "model": "/dbfs/FileStore/thesis/models/stage3/modernbert-best",
+  "note": "True end-to-end: Stage 2 E5 alignment (no oracle) + Stage 3 ModernBERT + Stage 4 aggregation. Six strategies: max, mean, top-3/5/10, attention-MIL. Bootstrap CI\u2089\u2085 (n=1000, seed=42). Best F1 via threshold sweep [0.01,0.99]. Brier = mean squared error of doc-level scores vs binary labels. ECE = expected calibration error (10 uniform bins). P@k = precision at k for editorial triage ranking (k=5,10,20). Platt scaling not applied: PAN val set serves as both calibration and eval set \u2014 in-sample calibration would yield optimistic ECE. Brier + ECE reported instead. Stage 2 bottleneck = oracle PR-AUC minus e2e max-pool PR-AUC."
+}

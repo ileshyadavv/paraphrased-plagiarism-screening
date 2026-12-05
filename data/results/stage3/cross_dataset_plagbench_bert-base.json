@@ -1,0 +1,153 @@
+{
+  "dataset": "PlagBench",
+  "pairs": 1080,
+  "n_pos": 540,
+  "n_neg": 540,
+  "checkpoint": "/dbfs/FileStore/thesis/models/stage3/bert-base-best",
+  "threshold": 0.79,
+  "note": "1,080 pairs at 50% positive rate. Positives: 60 per (LLM x type). Negatives: 180 per LLM (LLM-generated, no plagiarism). Per-type strat: those 180 pos + all 540 neg. Per-generation strat: 180 same-LLM pos + 180 same-LLM neg (360 pairs).",
+  "overall": {
+    "f1_macro": 0.7355,
+    "f1_pos": 0.68,
+    "pr_auc": 0.8538,
+    "brier": 0.2494,
+    "p_at_5": 1.0,
+    "p_at_10": 1.0,
+    "p_at_20": 1.0,
+    "f1_ci95": [
+      0.7086,
+      0.7625
+    ],
+    "pr_auc_ci95": [
+      0.8309,
+      0.8759
+    ],
+    "threshold": 0.79,
+    "n_pairs": 1080,
+    "n_pos": 540
+  },
+  "by_type": {
+    "paraphrase": {
+      "f1_macro": 0.9365,
+      "f1_pos": 0.9057,
+      "pr_auc": 0.9692,
+      "brier": 0.0486,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.915,
+        0.9564
+      ],
+      "pr_auc_ci95": [
+        0.949,
+        0.9856
+      ],
+      "threshold": 0.79,
+      "n_pairs": 720,
+      "n_pos": 180
+    },
+    "summary": {
+      "f1_macro": 0.8391,
+      "f1_pos": 0.7508,
+      "pr_auc": 0.8303,
+      "brier": 0.1108,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.8054,
+        0.8708
+      ],
+      "pr_auc_ci95": [
+        0.7824,
+        0.8732
+      ],
+      "threshold": 0.79,
+      "n_pairs": 720,
+      "n_pos": 180
+    },
+    "verbatim": {
+      "f1_macro": 0.4179,
+      "f1_pos": 0.0,
+      "pr_auc": 0.266,
+      "brier": 0.2835,
+      "p_at_5": 0.0,
+      "p_at_10": 0.0,
+      "p_at_20": 0.0,
+      "f1_ci95": [
+        0.4064,
+        0.4286
+      ],
+      "pr_auc_ci95": [
+        0.2331,
+        0.3056
+      ],
+      "threshold": 0.79,
+      "n_pairs": 720,
+      "n_pos": 180
+    }
+  },
+  "by_generation": {
+    "Input.gpt3": {
+      "f1_macro": 0.758,
+      "f1_pos": 0.7123,
+      "pr_auc": 0.8711,
+      "brier": 0.2299,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.7103,
+        0.8029
+      ],
+      "pr_auc_ci95": [
+        0.8339,
+        0.9049
+      ],
+      "threshold": 0.79,
+      "n_pairs": 360,
+      "n_pos": 180
+    },
+    "Input.gpt4": {
+      "f1_macro": 0.7389,
+      "f1_pos": 0.6787,
+      "pr_auc": 0.8556,
+      "brier": 0.2463,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.6914,
+        0.7844
+      ],
+      "pr_auc_ci95": [
+        0.8116,
+        0.8941
+      ],
+      "threshold": 0.79,
+      "n_pairs": 360,
+      "n_pos": 180
+    },
+    "Input.llama": {
+      "f1_macro": 0.7093,
+      "f1_pos": 0.6479,
+      "pr_auc": 0.8348,
+      "brier": 0.2721,
+      "p_at_5": 1.0,
+      "p_at_10": 1.0,
+      "p_at_20": 1.0,
+      "f1_ci95": [
+        0.6583,
+        0.7532
+      ],
+      "pr_auc_ci95": [
+        0.7901,
+        0.8753
+      ],
+      "threshold": 0.79,
+      "n_pairs": 360,
+      "n_pos": 180
+    }
+  }
+}

@@ -1,0 +1,113 @@
+# Global pipeline configuration
+# Scalable Detection of Paraphrased Plagiarism in Scientific Publishing
+# Anonymous — University × the publisher
+
+seed: 42
+
+databricks:
+  profile: DEFAULT
+
+data:
+  # Raw/immutable inputs (from S3 / Databricks exports)
+  raw_dir: data/raw
+  # Stage outputs (one subdirectory per stage)
+  results_dir: data/results
+
+  # ── Databricks S3 mount paths (replace with your own Databricks mount) ───────
+  s3_mounts:
+    papermill_full_texts: <your-databricks-mount>/papermill_papers_full_texts
+    papermill_refs:       <your-databricks-mount>/papermill_papers_refs
+    fake_papers:       <your-databricks-mount>/synthetic_content_discovery_track_1k_sample
+
+  # ── PaperMill (internal — gold-standard eval, all stages) ─────────────────────
+  papermill:
+    eids:            data/raw/papermill/papermill_with_eids.parquet
+    full_texts:      data/raw/papermill/papermill_full_texts.parquet
+    refs_t1:         data/raw/papermill/papermill_reference_lists.parquet
+    neg_pairs:       data/raw/papermill/papermill_negative_pairs.parquet
+    citation_counts: data/raw/papermill/papermill_ref_citation_counts.parquet
+    # Pipeline results (cross-stage, all in data/results/papermill/)
+    stage1_eval:     data/results/papermill/stage1_eval_all_pairs.parquet
+    stage2_aligned:  data/results/papermill/stage2_aligned_paragraphs.parquet
+    stage4_eval:     data/results/papermill/papermill_stage4_full_eval.json
+
+  # ── Fake Papers (internal — training + alignment eval, Stages 2–4) ─────────
+  # 1,000 open-access FullTextStore articles (2020–2022), 24,382 paragraphs,
+  # 49.8% AI-paraphrased by 5 LLMs. Reference lists synthetically preserved
+  # → Stage 1 cannot use this dataset. Restricted licence — not in Git.
+  fake_papers:
+    benchmark: <your-databricks-mount>/synthetic_content_discovery_track_1k_sample
+    # Stage 2 outputs
+    training_pairs:   data/results/stage2/stage3_training_pairs.parquet
+    hard_negatives:   data/results/stage2/hard_negatives.parquet
+
+  # ── PAN 2025 (public — cross-dataset eval, Stages 3–4) ─────────────────────
+  # arXiv papers paraphrased by DeepSeek-R1/Llama-3/Mistral; character-offset
+  # annotations with three obfuscation levels. Download: zenodo.org/records/14969012
+  # Full zips gitignored (>2 GB); spot_check tracked in repo as EDA sample.
+  pan2025:
+    spot_check_dir:  data/raw/pan2025/00_spot_check
+    train_zip:       data/raw/pan2025/pan25-generated-plagiarism-detection-train.zip
+    val_zip:         data/raw/pan2025/pan25-generated-plagiarism-detection-validation.zip
+    # Preprocessed Stage 3 pairs (extracted from char-offset XML → parquet)
+    # Build with: scripts/data/pan2025_build_pairs.py --split {train,val}
+    train_pairs:     data/results/stage3/pan2025_train_pairs.parquet
+    val_pairs:       data/results/stage3/pan2025_val_pairs.parquet
+
+  # ── Wahle 2021/2022 (public — Stage 3 pre-training and stress test) ─────────
+  # Download: Wahle et al. JCDL 2021 / arXiv:2210.03568. Not yet acquired.
+  # Wahle 2021 (JCDL): 1.47M aligned paragraph pairs, Wikipedia, BERT/RoBERTa/Longformer word-masking
+  # Paired structure: og/wikipedia_train/*.txt aligned with bert-large-cased_mlm_prob_0.15/...
+  # Stage 3 usable (pairwise). Download: https://zenodo.org/records/4621403 → MPC.zip (2.2 GB)
+  wahle2021:
+    raw_dir:        data/raw/wahle2021/
+    orig_dir:       data/raw/wahle2021/og/
+    pairs:          data/results/stage3/wahle2021_pairs.parquet
+  # Wahle 2022 (EMNLP): 262K individual texts, T5/GPT-3, NO paired structure.
+  # Only usable for single-text classification.
+  wahle2022:
+    parquet:        data/raw/wahle2022/wahle2022_train.parquet
+    pairs:          data/results/stage3/wahle2022_pairs.parquet
+
+  # ── PlagBench (public — Stage 3/4 multi-type stress test) ───────────────────
+  # NAACL 2025 (Lee et al.). 1,080 evaluation pairs (verbatim/paraphrase/summary);
+  # 3 LLMs × 3 domains × 3 types, balanced 540/540. Evaluation set only — public.
+  plagbench:
+    eval_csv:   data/raw/plagbench/plagbench_eval.csv
+    pairs:      data/results/stage3/plagbench_pairs.parquet
+
+
+stages:
+  - name: stage1_bibliographic_overlap
+    notebook: notebooks/analysis/02_stage1_bibliographic_overlap.ipynb
+    results:  data/results/stage1      # figures + stage1_scores.parquet (derived)
+    papermill_eval: data/results/papermill/stage1_eval_all_pairs.parquet  # canonical eval dataset
+  - name: stage2_alignment
+    notebook: notebooks/analysis/03_stage2_alignment.ipynb
+    results:  data/results/stage2      # Fake Papers retrieval results
+    papermill_aligned: data/results/papermill/stage2_aligned_paragraphs.parquet  # PaperMill-specific
+  - name: stage3_classification
+    notebook:  notebooks/analysis/04_stage3_classification.ipynb
+    results:   data/results/stage3
+    # GPU training — scripts/training/train_{model}.py
+    # Evaluation — scripts/evaluation/databricks/eval_universal.py
+    training_scripts:
+      bert_base:        scripts/training/train_bert.py
+      roberta_base:     scripts/training/train_roberta.py
+      deberta_v3_base:  scripts/training/train_deberta.py
+      modernbert_base:  scripts/training/train_modernbert.py
+      biobert:          scripts/training/train_biobert.py
+      scibert:          scripts/training/train_scibert.py
+      bert_bioonly:     scripts/training/train_bert_bioonly.py
+      biobert_bioonly:  scripts/training/train_biobert_bioonly.py
+    eval_script:        scripts/evaluation/databricks/eval_universal.py
+  - name: stage4_aggregation
+    notebook: notebooks/analysis/05_stage4_aggregation.ipynb
+    results:  data/results/papermill
+    # Aggregation config — consumed by pipeline/stage4/aggregate.py
+    # aggregate_document_scores(scores, s_struct, alpha, strategy, k)
+    strategy: max            # 'max' | 'mean' | 'topk' | 'attention' — max is selected (H4)
+    k: 5                     # top-k parameter (only used when strategy='topk')
+    alpha: 0.5               # late fusion weight: R = alpha * R_s4 + (1-alpha) * S_struct
+    alpha_sweep: [0.3, 0.5, 0.7]  # α values to compare in ablation (pending proper negatives)
+    use_fusion: true         # combine Stage 4 semantic score with Stage 1 containment

@@ -1,0 +1,568 @@
+{
+  "evaluation_variant": "full_system_level",
+  "note": "All pairs evaluated. Text-missing pairs assigned Stage 4 score=0 (R=0 convention \u2014 reflects real pipeline coverage gaps). For model-quality view, see papermill_stage4_text_only_eval.json.",
+  "n_total": 126,
+  "n_pos": 16,
+  "n_neg": 110,
+  "n_pairs_with_text": 96,
+  "n_pos_with_text": 9,
+  "n_pos_missing_text": 7,
+  "stage1_pr_auc": 0.7921,
+  "stage1_best_f1": 0.8636,
+  "stage1_brier": 0.0748,
+  "stage1_ece": 0.0618,
+  "stage1_p_at_k": {
+    "p@5": 1.0,
+    "p@10": 0.9,
+    "p@20": 0.65
+  },
+  "stage4": {
+    "max": {
+      "pr_auc": 0.5881,
+      "ci95": [
+        0.354,
+        0.8095
+      ],
+      "best_f1": 0.8133,
+      "brier": 0.0775,
+      "ece": 0.077,
+      "p_at_k": {
+        "p@5": 1.0,
+        "p@10": 0.9,
+        "p@20": 0.45
+      },
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.8095,
+          "ci95": [
+            0.6098,
+            0.9579
+          ],
+          "best_f1": 0.878,
+          "brier": 0.0622,
+          "ece": 0.0368,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0526,
+            0.4152
+          ],
+          "p_improvement": 0.9945
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.7931,
+          "ci95": [
+            0.587,
+            0.9485
+          ],
+          "best_f1": 0.878,
+          "brier": 0.0601,
+          "ece": 0.0374,
+          "p_at_k": {
+            "p@5": 0.8,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0542,
+            0.381
+          ],
+          "p_improvement": 0.9925
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.7851,
+          "ci95": [
+            0.5817,
+            0.9462
+          ],
+          "best_f1": 0.8486,
+          "brier": 0.0632,
+          "ece": 0.0451,
+          "p_at_k": {
+            "p@5": 0.8,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0457,
+            0.3614
+          ],
+          "p_improvement": 0.996
+        }
+      }
+    },
+    "mean": {
+      "pr_auc": 0.6118,
+      "ci95": [
+        0.3685,
+        0.8317
+      ],
+      "best_f1": 0.5269,
+      "brier": 0.1233,
+      "ece": 0.125,
+      "p_at_k": {
+        "p@5": 1.0,
+        "p@10": 0.9,
+        "p@20": 0.45
+      },
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.8004,
+          "ci95": [
+            0.6022,
+            0.947
+          ],
+          "best_f1": 0.8636,
+          "brier": 0.085,
+          "ece": 0.0649,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            -0.0599,
+            0.4437
+          ],
+          "p_improvement": 0.9425
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.8011,
+          "ci95": [
+            0.6092,
+            0.949
+          ],
+          "best_f1": 0.8636,
+          "brier": 0.0939,
+          "ece": 0.0821,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            -0.0466,
+            0.4396
+          ],
+          "p_improvement": 0.9405
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.8204,
+          "ci95": [
+            0.6254,
+            0.9629
+          ],
+          "best_f1": 0.838,
+          "brier": 0.1044,
+          "ece": 0.0992,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            -0.0119,
+            0.4397
+          ],
+          "p_improvement": 0.968
+        }
+      }
+    },
+    "top3": {
+      "pr_auc": 0.5777,
+      "ci95": [
+        0.3361,
+        0.8075
+      ],
+      "best_f1": 0.8285,
+      "brier": 0.0674,
+      "ece": 0.0697,
+      "p_at_k": {
+        "p@5": 0.8,
+        "p@10": 0.9,
+        "p@20": 0.45
+      },
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.8225,
+          "ci95": [
+            0.6289,
+            0.9667
+          ],
+          "best_f1": 0.878,
+          "brier": 0.061,
+          "ece": 0.0394,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0743,
+            0.4239
+          ],
+          "p_improvement": 0.996
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.8039,
+          "ci95": [
+            0.6091,
+            0.9577
+          ],
+          "best_f1": 0.878,
+          "brier": 0.0573,
+          "ece": 0.0396,
+          "p_at_k": {
+            "p@5": 0.8,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0655,
+            0.4021
+          ],
+          "p_improvement": 0.997
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.7948,
+          "ci95": [
+            0.5957,
+            0.9471
+          ],
+          "best_f1": 0.8486,
+          "brier": 0.058,
+          "ece": 0.0469,
+          "p_at_k": {
+            "p@5": 0.8,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0547,
+            0.3941
+          ],
+          "p_improvement": 0.996
+        }
+      }
+    },
+    "top5": {
+      "pr_auc": 0.5652,
+      "ci95": [
+        0.3294,
+        0.7922
+      ],
+      "best_f1": 0.8285,
+      "brier": 0.0657,
+      "ece": 0.0658,
+      "p_at_k": {
+        "p@5": 0.8,
+        "p@10": 0.9,
+        "p@20": 0.45
+      },
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.827,
+          "ci95": [
+            0.6341,
+            0.981
+          ],
+          "best_f1": 0.8926,
+          "brier": 0.0616,
+          "ece": 0.0417,
+          "p_at_k": {
+            "p@5": 0.8,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0829,
+            0.4611
+          ],
+          "p_improvement": 0.996
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.7951,
+          "ci95": [
+            0.5902,
+            0.9541
+          ],
+          "best_f1": 0.878,
+          "brier": 0.0578,
+          "ece": 0.0428,
+          "p_at_k": {
+            "p@5": 0.8,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0769,
+            0.4048
+          ],
+          "p_improvement": 0.998
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.7707,
+          "ci95": [
+            0.554,
+            0.955
+          ],
+          "best_f1": 0.8486,
+          "brier": 0.058,
+          "ece": 0.0442,
+          "p_at_k": {
+            "p@5": 0.8,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0572,
+            0.3916
+          ],
+          "p_improvement": 0.994
+        }
+      }
+    },
+    "top10": {
+      "pr_auc": 0.6049,
+      "ci95": [
+        0.3791,
+        0.8159
+      ],
+      "best_f1": 0.8285,
+      "brier": 0.0645,
+      "ece": 0.0597,
+      "p_at_k": {
+        "p@5": 1.0,
+        "p@10": 0.9,
+        "p@20": 0.45
+      },
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.856,
+          "ci95": [
+            0.6864,
+            0.9874
+          ],
+          "best_f1": 0.908,
+          "brier": 0.0632,
+          "ece": 0.045,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0748,
+            0.4445
+          ],
+          "p_improvement": 0.9975
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.8541,
+          "ci95": [
+            0.667,
+            0.9791
+          ],
+          "best_f1": 0.8795,
+          "brier": 0.0595,
+          "ece": 0.049,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0891,
+            0.427
+          ],
+          "p_improvement": 0.9995
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.831,
+          "ci95": [
+            0.6523,
+            0.9577
+          ],
+          "best_f1": 0.8548,
+          "brier": 0.0591,
+          "ece": 0.0547,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0744,
+            0.4056
+          ],
+          "p_improvement": 1.0
+        }
+      }
+    },
+    "attn": {
+      "pr_auc": 0.6049,
+      "ci95": [
+        0.3742,
+        0.8095
+      ],
+      "best_f1": 0.63,
+      "brier": 0.1189,
+      "ece": 0.1225,
+      "p_at_k": {
+        "p@5": 1.0,
+        "p@10": 0.9,
+        "p@20": 0.45
+      },
+      "fusion": {
+        "alpha_0.3": {
+          "pr_auc": 0.8011,
+          "ci95": [
+            0.5927,
+            0.9511
+          ],
+          "best_f1": 0.8636,
+          "brier": 0.084,
+          "ece": 0.0641,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            -0.0367,
+            0.4387
+          ],
+          "p_improvement": 0.95
+        },
+        "alpha_0.5": {
+          "pr_auc": 0.8204,
+          "ci95": [
+            0.6419,
+            0.9672
+          ],
+          "best_f1": 0.8865,
+          "brier": 0.0921,
+          "ece": 0.0808,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            -0.0049,
+            0.4373
+          ],
+          "p_improvement": 0.9725
+        },
+        "alpha_0.7": {
+          "pr_auc": 0.8546,
+          "ci95": [
+            0.6938,
+            0.9724
+          ],
+          "best_f1": 0.8574,
+          "brier": 0.1017,
+          "ece": 0.0975,
+          "p_at_k": {
+            "p@5": 1.0,
+            "p@10": 0.9,
+            "p@20": 0.65
+          },
+          "delta_ci95": [
+            0.0531,
+            0.4729
+          ],
+          "p_improvement": 0.9925
+        }
+      }
+    }
+  },
+  "complementarity": {
+    "text_missing_positives": {
+      "n_with_text": 9,
+      "n_without_text": 7,
+      "containments": [
+        0.241,
+        0.336,
+        0.75,
+        0.248,
+        0.173,
+        0.072,
+        0.047
+      ],
+      "mean_containment": 0.267
+    },
+    "error_rescue_rate": {
+      "strategy": "max",
+      "threshold": 0.95,
+      "n_fn": 7,
+      "n_tp": 9,
+      "fn_containments": [
+        0.241,
+        0.336,
+        0.75,
+        0.248,
+        0.173,
+        0.072,
+        0.047
+      ],
+      "mean_fn_s1": 0.2668,
+      "mean_tp_s1": 0.3123,
+      "ers_curve": {
+        "theta_0.05": 0.8571,
+        "theta_0.1": 0.7143,
+        "theta_0.15": 0.7143,
+        "theta_0.2": 0.5714
+      },
+      "mannwhitney_u": {
+        "statistic": 25.0,
+        "pval_greater": 0.7651,
+        "hypothesis": "FN containment > TP containment (one-sided)"
+      }
+    },
+    "fp_tier_breakdown": {
+      "easy": 0,
+      "medium": 1,
+      "hard": 1,
+      "positive": 0,
+      "unknown": 0
+    },
+    "fusion_rescue": {
+      "alpha_0.3": {
+        "threshold": 0.15,
+        "rescued": 4,
+        "lost": 0,
+        "new_fp": 2,
+        "net_rescue": 4
+      },
+      "alpha_0.5": {
+        "threshold": 0.1,
+        "rescued": 4,
+        "lost": 0,
+        "new_fp": 2,
+        "net_rescue": 4
+      },
+      "alpha_0.7": {
+        "threshold": 0.1,
+        "rescued": 2,
+        "lost": 0,
+        "new_fp": 1,
+        "net_rescue": 2
+      }
+    },
+    "text_missing_rescued": {
+      "alpha_0.3": 4,
+      "alpha_0.5": 4,
+      "alpha_0.7": 2
+    },
+    "sstruct_s4_spearman": {
+      "rho": 0.138,
+      "pval": 0.61,
+      "n_positives": 16,
+      "interpretation": "complementary"
+    }
+  }
+}
